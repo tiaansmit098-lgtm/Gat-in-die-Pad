@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gat in die Pad</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @keyframes bounceHole {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .pothole {
+      animation: bounceHole 2s infinite;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-yellow-300 to-orange-400 py-20 text-center relative overflow-hidden">
+    <div class="pothole text-8xl">🕳</div>
+    <h1 class="text-5xl font-extrabold mt-6">Gat in die Pad</h1>
+    <p class="mt-4 text-xl italic">"Ons fix die gatte, jy rapporteer."</p>
+    <a href="#report"
+       class="mt-6 inline-block bg-black text-white py-3 px-6 rounded-lg shadow-lg hover:bg-gray-800 transition">
+       Rapporteer Nou
+    </a>
+  </section>
+
+  <!-- Report Form -->
+  <section id="report" class="py-12 max-w-2xl mx-auto">
+    <h2 class="text-3xl font-bold mb-6 text-center">Rapporteer 'n Gat of Fout</h2>
+    <form name="fault-report" method="POST" data-netlify="true" enctype="multipart/form-data"
+          class="bg-white shadow-lg rounded-lg p-8 space-y-4">
+
+      <input type="hidden" name="form-name" value="fault-report">
+
+      <label class="block">
+        <span class="font-semibold">Jou Naam</span>
+        <input type="text" name="name" class="mt-1 block w-full border-gray-300 rounded-lg" required>
+      </label>
+
+      <label class="block">
+        <span class="font-semibold">E-pos</span>
+        <input type="email" name="email" class="mt-1 block w-full border-gray-300 rounded-lg" required>
+      </label>
+
+      <label class="block">
+        <span class="font-semibold">Tipe Fout</span>
+        <select name="fault-type" class="mt-1 block w-full border-gray-300 rounded-lg" required>
+          <option>Pothole / Gat</option>
+          <option>Broken Streetlight</option>
+          <option>Missing Road Sign</option>
+          <option>Other Hazard</option>
+        </select>
+      </label>
+
+      <label class="block">
+        <span class="font-semibold">Beskrywing</span>
+        <textarea name="description" rows="4" class="mt-1 block w-full border-gray-300 rounded-lg" required></textarea>
+      </label>
+
+      <label class="block">
+        <span class="font-semibold">Foto Oplaai</span>
+        <input type="file" name="photo" accept="image/*" class="mt-1 block w-full border-gray-300 rounded-lg">
+      </label>
+
+      <button type="submit"
+              class="w-full bg-orange-500 text-white py-3 rounded-lg hover:bg-orange-600 transition">
+        Stuur Verslag 🚀
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-sm text-gray-500">
+    © 2025 Gat in die Pad. Ons hou die strate mooi.
+  </footer>
+</body>
+</html>
